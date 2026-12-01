@@ -1,4 +1,4 @@
-package com.premit.mutual_exclusion;
+package com.premit.mutual_exclusion.synchronizedblock;
 
 import java.util.Date;
 

@@ -1,4 +1,4 @@
-package com.premit.mutual_exclusion;
+package com.premit.mutual_exclusion.synchronizedblock;
 
 public class DemoThread {
 
