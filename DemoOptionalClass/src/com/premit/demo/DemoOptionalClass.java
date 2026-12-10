@@ -95,7 +95,63 @@ public class DemoOptionalClass {
 		Optional<String> optional18 = Optional.empty();
 		optional18.ifPresent((value)-> System.out.println(value));
 		
+		//8.or(): if value is present returns same optional object otherwise returns another optional object from supplier		Optional<String> optional19 = Optional.empty();
+		Optional<String> optional19 = Optional.of("Java");
+		Optional<String> optional20 = Optional.empty();
+		
+		Optional<String> optional21 = optional19.or(()->Optional.of("Python"));
+		System.out.println("optional21 : "+optional21);
+			
+		Optional<String> optional22 = optional20.or(()->Optional.of("Java"));
+		System.out.println("optional22 : "+optional22);
+		
+		/*
+		9.filter(Predicate): to check condition of value inside optional, if condition true returns original optional 
+		else returns empty optional.
+		*/
+		
+		Optional<Integer> optional23 = Optional.of(20);
+		Optional<Integer> optional24 = optional23.filter(value->value<100);
+		System.out.println("optional24 : "+optional24);
+		
+		Optional<Integer> optional25 = Optional.of(200);
+		Optional<Integer> optional26 = optional25.filter(value->value<100);
+		System.out.println("optional26 : "+optional26);
+		
+		/*
+		 10.map(Function) : to transform value inside optional to another value.
+		 */
+	    //Ex:1 : Integer to Integer	
+		Optional<Integer> optional27 = Optional.of(200);
+		Optional<Integer> optional28 = optional27.map((value)->value*2);
+		System.out.println("optional28 : "+optional28);
+		
+		//Ex:2 : String to Integer
+		//The map() method can transform one data type into another data type.
+		Optional<String> optional29 = Optional.of("200");
+		Optional<Integer> optional30 = optional29.map((value)->Integer.parseInt(value));
+		System.out.println("optional30 : "+optional30);
+		
+		Optional<String> optional31 = Optional.empty();
+		Optional<Integer> optional32 = optional31.map((value)->Integer.parseInt(value));
+		System.out.println("optional32 : "+optional32);//Function is not executed because there is no value.
+		
+		
+		/*
+		 11.flatMap(Function): If flatmap  finds optional object, then again it will not wrap the result, inside 
+		                       another optional object.    
+		 */
+		Optional<String> optional33 = Optional.of("java");
+		Optional<Optional<String>> valueFromOptional33 = optional33.map(value->Converter.convertToUpperCase(value));
+		System.out.println("valueFromOptional33 : "+valueFromOptional33);
+		System.out.println("get() : "+valueFromOptional33.get().get()); //we are calling get() 2 times to get actual value out.
+		
+		//Now with flatMap
+		Optional<String> valueFromOptional34 = optional33.flatMap(value->Converter.convertToUpperCase(value));
+		System.out.println("valueFromOptional34 : "+valueFromOptional34);
+		System.out.println("get() : "+valueFromOptional34.get()); //we are calling get() only 1 times to get actual value out.
 		
 	}
+	
 
 }
