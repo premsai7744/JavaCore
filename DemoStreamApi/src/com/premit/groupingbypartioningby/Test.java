@@ -40,5 +40,28 @@ public class Test {
 		Map<String,Long> noOfEmpsInEachDept   = employees.stream()
 		.collect(Collectors.groupingBy(Employee::getDepartment,Collectors.counting()));
 		System.out.println("noOfEmpsInEachDept : "+noOfEmpsInEachDept);
+	
+		//partitioningBy(): divides stream elements into exactly two groups based on condition(Predicate) i.e true/false.
+		System.out.println("==partioningBy()==");
+		/*
+		 Partition employees based on salary
+		Requirement:
+			- Salary greater than 40,000 → High salary (true)
+			- Salary less than or equal to 40,000 → Not high salary (false)
+		 */
+		Map<Boolean, List<Employee>> empWithHighAndLowSalaries = employees.stream()
+		.collect(Collectors.partitioningBy(employee->employee.getEmployeeSalary()>40000));
+		System.out.println("empWithHighAndLowSalaries:"+empWithHighAndLowSalaries);
+
+	 	List<Employee> empsWithHighSalaries = empWithHighAndLowSalaries.get(true);
+	 	System.out.println("empsWithHighSalaries:"+empsWithHighSalaries);
+	 	
+	 	List<Employee> empsWithLowSalaries = empWithHighAndLowSalaries.get(false);
+	 	System.out.println("empsWithLowSalaries : "+empsWithLowSalaries);
+	 	
+	 	//Count high-salary and low-salary employees
+	 	Map<Boolean,Long> highAndLowSalaryEmpsCount = employees.stream()
+	 	.collect(Collectors.partitioningBy(emp->emp.getEmployeeSalary()>40000 ? true:false,Collectors.counting()));
+	 	System.out.println("highAndLowSalaryEmpsCount : "+highAndLowSalaryEmpsCount);
 	}
 }
