@@ -142,5 +142,70 @@ public class Test {
                 .sorted()
                 .toList();
         empNames.forEach(System.out::println);
+        
+        //Requirement 19: Calculate the total salary of all employees using mapToDouble().
+        System.out.println("==Calculate the total salary of all employees using mapToDouble().==");
+        double totalEmpsSalary = employees.stream()
+        .mapToDouble(Employee::getEmployeeSalary)
+        .sum();
+        System.out.println("totalEmpsSalary : "+totalEmpsSalary);
+    
+        //Requirement 20: Find the average salary using mapToDouble().
+        System.out.println("==Find the average salary using mapToDouble().==");
+        System.out.print("averageSalary : ");
+        employees.stream()
+        .mapToDouble(Employee::getEmployeeSalary)
+        .average()
+        .ifPresent(System.out::println);
+        
+        //Requirement 21: Find the highest salary using mapToDouble().
+        System.out.println("==Find the highest salary using mapToDouble().==");
+        System.out.print("highestSalary : ");
+        employees.stream()
+        .mapToDouble(Employee::getEmployeeSalary)
+        .distinct()
+        .max()
+        .ifPresent(System.out::println);
+        
+        //Requirement 22: Given List<String> numbers = Arrays.asList("10", "20", "30"), calculate the total using mapToInt().
+        System.out.println("==Given List<String> numbers = Arrays.asList(\"10\", \"20\", \"30\"), calculate the total using mapToInt().==");
+        List<String> numbers = Arrays.asList("10","20","30");
+        int sumOfNumbers = numbers.stream()
+        .mapToInt(Integer::parseInt)
+        .sum();
+        System.out.println("sumOfNumbers : "+sumOfNumbers);
+        
+      //Requirement 22: Given List<Long> values = Arrays.asList(100L, 200L, 300L), calculate the total using mapToLong().
+        System.out.println("==Given List<Long> values = Arrays.asList(100L, 200L, 300L), calculate the total using mapToLong().==");
+        List<Long> values = Arrays.asList(100L, 200L, 300L);
+        long sumOfValues = values.stream()
+        .mapToLong(v->v)
+        .sum();
+        System.out.println("sumOfValues : "+sumOfValues);
+        
+        
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     }
 }
